@@ -3,29 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>彼岸咖啡屋 - 跨界語言治療與深夜溝通所</title>
+  <title>午休與失眠圖書館 - 靜謐閱讀與補眠空間</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #e0a96d;
-      --primary-dark: #f3d5b5;
-      --secondary: #5b8e7d;
-      --bg: #12131c;
-      --card-bg: #1b1d2a;
-      --text-main: #eae6df;
-      --text-muted: #a39e93;
-      --border: #2c2f42;
-      --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      --primary: #90b4ce;
+      --primary-dark: #d8e2dc;
+      --secondary: #7c9885;
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
       --radius: 18px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Noto Sans TC', sans-serif;
@@ -35,25 +31,20 @@
       padding-bottom: 60px;
     }
 
-    .container {
-      width: 100%;
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    .container { width: 100%; max-width: 1000px; margin: 0 auto; padding: 0 20px; }
 
-    /* 頂部 Header & 介紹 */
     header {
-      background: radial-gradient(circle at top right, #23263a 0%, #161724 65%, #12131c 100%);
+      background: radial-gradient(circle at top left, #1e293b 0%, #0f172a 75%);
       padding: 48px 0 36px;
-      border-bottom: 1px dashed #393d54;
+      border-bottom: 1px solid var(--border);
       margin-bottom: 36px;
     }
 
     .shop-title-badge {
       display: inline-block;
-      background-color: var(--secondary);
-      color: #fff;
+      background-color: rgba(144, 180, 206, 0.16);
+      border: 1px solid rgba(144, 180, 206, 0.4);
+      color: #bae6fd;
       font-size: 0.9rem;
       padding: 4px 14px;
       border-radius: 999px;
@@ -63,20 +54,24 @@
 
     h1.shop-name {
       font-size: 2.4rem;
-      color: var(--primary-dark);
+      color: #f8fafc;
       margin-bottom: 16px;
       letter-spacing: 1px;
     }
 
-    .intro-text {
-      font-size: 1.1rem;
-      color: var(--text-main);
-      margin-bottom: 24px;
-      max-width: 760px;
-    }
+    .intro-text { font-size: 1.1rem; color: #cbd5e1; margin-bottom: 24px; max-width: 760px; }
+    .intro-text p + p { margin-top: 8px; }
 
-    .intro-text p + p {
-      margin-top: 8px;
+    .features-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+    .tag {
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
     }
 
     .info-cards {
@@ -87,71 +82,26 @@
     }
 
     .info-card {
-      background-color: rgba(27, 29, 42, 0.85);
-      backdrop-filter: blur(8px);
+      background-color: rgba(30, 41, 59, 0.85);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px 20px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
     }
 
-    .info-card .label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
+    .info-card .label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px; }
+    .info-card .value { font-size: 1.05rem; font-weight: 700; color: #f8fafc; }
+    .info-card .value a { color: #90b4ce; text-decoration: none; }
 
-    .info-card .value {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .info-card .value a {
-      color: var(--primary-dark);
-      text-decoration: none;
-    }
-
-    .features-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .tag {
-      background-color: rgba(224, 169, 109, 0.12);
-      border: 1px solid rgba(224, 169, 109, 0.35);
-      color: var(--primary-dark);
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-
-    /* 主要區塊結構 */
-    section {
-      margin-bottom: 48px;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
+    section { margin-bottom: 48px; }
+    .section-header { text-align: center; margin-bottom: 24px; }
     .section-title {
       font-size: 1.7rem;
-      color: var(--text-main);
+      color: #f8fafc;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       gap: 4px;
     }
-
     .section-title::after {
       content: "";
       display: block;
@@ -162,7 +112,6 @@
       margin-top: 6px;
     }
 
-    /* 主打服務卡片 */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -177,21 +126,17 @@
       border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s ease;
     }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 28px rgba(61, 52, 47, 0.12);
-    }
+    .card:hover { transform: translateY(-4px); }
 
     .card-header {
       padding: 16px 20px;
-      background: #222536;
+      background: #263349;
       border-bottom: 1px solid var(--border);
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--primary-dark);
+      color: #f8fafc;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -203,49 +148,30 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      background-color: var(--card-bg);
       flex: 1;
     }
 
-    .service-desc {
-      color: var(--text-main);
-      font-size: 0.98rem;
-    }
-
+    .service-desc { color: #cbd5e1; font-size: 0.98rem; }
     .service-price {
       font-size: 1.1rem;
       font-weight: 700;
-      color: var(--primary-dark);
+      color: #bae6fd;
       padding-top: 10px;
       border-top: 1px dashed var(--border);
     }
 
-    /* 下方：深夜溝通小叮嚀 */
     .care-section .care-card {
       background: var(--card-bg);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
-      overflow: hidden;
       max-width: 800px;
       margin: 0 auto;
     }
 
-    .care-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .care-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .care-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 1rem; color: #e2e8f0; }
 
-    .care-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 1rem;
-    }
-
-    /* 頁尾 */
     footer {
       text-align: center;
       padding-top: 20px;
@@ -256,138 +182,113 @@
       margin: 0 auto;
     }
 
-    /* 行動裝置響應式調整 */
     @media (max-width: 768px) {
-      header {
-        padding: 32px 0 24px;
-      }
-
-      h1.shop-name {
-        font-size: 1.9rem;
-      }
-
-      .intro-text {
-        font-size: 1rem;
-      }
-
-      .section-title {
-        font-size: 1.4rem;
-      }
+      header { padding: 32px 0 24px; }
+      h1.shop-name { font-size: 1.9rem; }
+      .section-title { font-size: 1.4rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. 最上面：店名、介紹、營業時間、預約方式 -->
   <header>
     <div class="container">
-      <div class="shop-title-badge">☕ 跨界語言治療 × 深夜咖啡屋</div>
-      <h1 class="shop-name">彼岸咖啡屋</h1>
+      <div class="shop-title-badge">📖 靜謐閱讀 × 晝夜補眠空間</div>
+      <h1 class="shop-name">午休與失眠圖書館</h1>
 
       <div class="intro-text">
-        <p>這是一間只在深夜開門的溫暖小店。我們把語言治療的專業（AAC 輔助與替代溝通）帶進夢境裡，陪你和彼岸的親友好好說說話。</p>
-        <p>不管對方那邊收訊好不好、或者只是想問句「最近過得怎麼樣」，都歡迎進來喝杯熱咖啡，我們慢慢聊。</p>
+        <p>從午休就開始營業的安靜角落。無論你是中午想找張舒服的沙發小睡 20 分鐘，還是半夜翻來覆去睡不著，這裡都有柔和的燈光與翻書聲陪著你。</p>
+        <p>不用急著入睡，先讓腦袋安靜下來就好。</p>
       </div>
 
       <div class="features-list">
-        <span class="tag">🗣️ 跨界 AAC 圖卡溝通</span>
-        <span class="tag">🌙 客製化托夢頻率調校</span>
-        <span class="tag">☕ 溫暖療癒・幽默不失禮</span>
+        <span class="tag">🛋️ 午休充電小睡區</span>
+        <span class="tag">🌙 深夜失眠閱讀室</span>
+        <span class="tag">🎧 免費白噪音耳機</span>
       </div>
 
       <div class="info-cards">
         <div class="info-card">
-          <div class="label">🌙 營業時間</div>
-          <div class="value">午夜 11:00 – 凌晨 05:00<br><small style="font-weight: normal; color: #7a6f69;">(白天休息補眠中)</small></div>
+          <div class="label">🕒 開放時段</div>
+          <div class="value">午休 12:00–14:00<br>深夜 22:00–05:00</div>
         </div>
 
         <div class="info-card">
           <div class="label">📞 預約專線</div>
-          <div class="value">
-            <a href="tel:0900000000">0900-000-000</a>
-          </div>
+          <div class="value"><a href="tel:0900000000">0900-000-000</a></div>
         </div>
 
         <div class="info-card">
           <div class="label">💬 LINE 預約</div>
-          <div class="value">@beyondcoffee</div>
+          <div class="value">@naplibrary</div>
         </div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- 2. 中間：主打服務 -->
     <section>
       <div class="section-header">
-        <h2 class="section-title">主打跨界服務</h2>
+        <h2 class="section-title">館內空間與服務</h2>
       </div>
 
       <div class="services-grid">
         <article class="card">
-          <div class="card-header">
-            <span>🧩</span> 跨界 AAC 圖卡溝通指導
-          </div>
+          <div class="card-header"><span>🛋️</span> 午休充電小睡區</div>
           <div class="card-body">
-            <p class="service-desc">擔心托夢時太緊張、話到嘴邊卻說不出口嗎？我們提供專屬圖卡與符號輔助，幫你把思念整理成清楚好懂的訊息。</p>
-            <div class="service-price">一杯拿鐵 + 指導｜NT$ 1,350</div>
+            <p class="service-desc">提供遮光眼罩、溫熱毛毯與靜音鬧鐘，讓你利用中午短短 20～40 分鐘快速恢復精神。</p>
+            <div class="service-price">單次午休｜NT$ 150</div>
           </div>
         </article>
 
         <article class="card">
-          <div class="card-header">
-            <span>📡</span> 客製化托夢頻率調校
-          </div>
+          <div class="card-header"><span>📖</span> 深夜失眠閱讀室</div>
           <div class="card-body">
-            <p class="service-desc">有時候不是對方不回，只是頻道沒對上。由專業語言治療師協助調整溝通節奏，讓夢境連線更穩定清晰。</p>
-            <div class="service-price">單次調校｜NT$ 1,500</div>
+            <p class="service-desc">精選節奏緩慢、不燒腦的散文與詩集，搭配暖黃閱讀燈與熱花草茶，陪你度過睡不著的夜晚。</p>
+            <div class="service-price">整晚陪伴｜NT$ 300</div>
           </div>
         </article>
 
         <article class="card">
-          <div class="card-header">
-            <span>✉️</span> 思念代筆／語音轉譯
-          </div>
+          <div class="card-header"><span>🎧</span> 白噪音與呼吸引導</div>
           <div class="card-body">
-            <p class="service-desc">想說的話太多、不知道怎麼開頭？交給我們幫你潤飾成溫柔又不失禮的語句，附上深夜限定手寫小卡。</p>
-            <div class="service-price">含咖啡與小卡｜NT$ 1,400</div>
+            <p class="service-desc">雨聲、木頭壁爐聲或圖書館翻書聲任選，幫助緊繃的肩膀慢慢放鬆下來。</p>
+            <div class="service-price">館內免費使用｜NT$ 0</div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 3. 下面：深夜溝通小叮嚀 -->
     <section class="care-section">
       <div class="section-header">
-        <h2 class="section-title">深夜溝通小叮嚀</h2>
+        <h2 class="section-title">入館安靜公約</h2>
       </div>
 
       <div class="care-card">
         <div class="card-body">
           <ul class="care-list">
-            <li><span>☕</span> <strong>放輕鬆最重要：</strong>進來先喝口熱飲，心情平靜的時候，跨界訊號通常最清楚。</li>
-            <li><span>📝</span> <strong>準備 1～3 個想聊的主題：</strong>不用一次問太多，挑最想說的話，對方也比較好記住。</li>
-            <li><span>🛌</span> <strong>準時入睡：</strong>凌晨 5 點打烊後記得好好休息，明天醒來把夢裡的溫暖留在心裡。</li>
+            <li><span>📵</span> <strong>手機轉靜音：</strong>把世界的通知暫時關掉，這段時間只屬於你自己。</li>
+            <li><span>🍵</span> <strong>無咖啡因熱飲：</strong>館內只提供洋甘菊茶、熱牛奶與溫開水，不讓你越喝越清醒。</li>
+            <li><span>🌙</span> <strong>睡不著也沒關係：</strong>閉著眼睛發呆、看兩頁書，一樣能讓身心好好休息。</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- 4. 小工具專區 -->
     <section>
       <div class="section-header">
-        <h2 class="section-title">深夜實用小工具</h2>
+        <h2 class="section-title">館內實用小工具</h2>
       </div>
       <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;">
-        <a href="calc.html" style="text-decoration: none; background: var(--primary); color: #12131c; font-weight: 700; padding: 14px 24px; border-radius: 14px; display: inline-flex; align-items: center; gap: 8px;">🧮 算：跨界連線費試算</a>
-        <a href="lookup.html" style="text-decoration: none; background: var(--card-bg); color: var(--primary-dark); border: 1px solid var(--primary); font-weight: 700; padding: 14px 24px; border-radius: 14px; display: inline-flex; align-items: center; gap: 8px;">🔍 查：AAC 溝通圖卡字典</a>
-        <a href="note.html" style="text-decoration: none; background: var(--secondary); color: #fff; font-weight: 700; padding: 14px 24px; border-radius: 14px; display: inline-flex; align-items: center; gap: 8px;">📝 說明：托夢預約單產生器</a>
+        <a href="calc.html" style="text-decoration: none; background: var(--primary); color: #0f172a; font-weight: 700; padding: 14px 24px; border-radius: 14px; display: inline-flex; align-items: center; gap: 8px;">🧮 算：午休補眠計算機</a>
+        <a href="lookup.html" style="text-decoration: none; background: var(--card-bg); color: #bae6fd; border: 1px solid var(--primary); font-weight: 700; padding: 14px 24px; border-radius: 14px; display: inline-flex; align-items: center; gap: 8px;">🔍 查：助眠書單與放鬆指南</a>
+        <a href="note.html" style="text-decoration: none; background: var(--secondary); color: #fff; font-weight: 700; padding: 14px 24px; border-radius: 14px; display: inline-flex; align-items: center; gap: 8px;">📝 說明：安靜勿擾告示產生器</a>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>© 彼岸咖啡屋 · 跨界語言治療與深夜溝通所（課堂練習示範頁面）</p>
+    <p>© 午休與失眠圖書館 · 靜謐閱讀與補眠空間（課堂練習示範頁面）</p>
   </footer>
 
 </body>

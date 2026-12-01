@@ -3,162 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>彼岸 AAC 溝通圖卡字典 - 彼岸咖啡屋</title>
+  <title>助眠書單與放鬆指南 - 午休與失眠圖書館</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --primary: #e0a96d;
-      --primary-dark: #f3d5b5;
-      --secondary: #5b8e7d;
-      --bg: #12131c;
-      --card-bg: #1b1d2a;
-      --text-main: #eae6df;
-      --text-muted: #a39e93;
-      --border: #2c2f42;
-      --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
-      --radius: 18px;
-    }
-
+    :root { --primary: #90b4ce; --bg: #0f172a; --card-bg: #1e293b; --text-main: #f1f5f9; --text-muted: #94a3b8; --border: #334155; --radius: 18px; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Noto Sans TC', sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      line-height: 1.7;
-      padding: 40px 20px 60px;
-    }
-
+    body { font-family: 'Noto Sans TC', sans-serif; background: var(--bg); color: var(--text-main); line-height: 1.7; padding: 40px 20px 60px; }
     .container { max-width: 680px; margin: 0 auto; }
-
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--primary-dark);
-      text-decoration: none;
-      font-weight: 500;
-      margin-bottom: 24px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: rgba(224, 169, 109, 0.12);
-      border: 1px solid rgba(224, 169, 109, 0.35);
-      transition: background 0.2s;
-    }
-    .back-btn:hover { background: rgba(224, 169, 109, 0.22); }
-
-    .card {
-      background: var(--card-bg);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .card-header {
-      padding: 20px 24px;
-      background: #222536;
-      border-bottom: 1px solid var(--border);
-    }
-    .card-header h1 { font-size: 1.5rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .back-btn { display: inline-flex; align-items: center; gap: 6px; color: #bae6fd; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; border-radius: 999px; background: rgba(144,180,206,0.14); border: 1px solid rgba(144,180,206,0.35); }
+    .card { background: var(--card-bg); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; }
+    .card-header { padding: 20px 24px; background: #263349; border-bottom: 1px solid var(--border); }
+    .card-header h1 { font-size: 1.5rem; color: #f8fafc; margin-bottom: 4px; }
     .card-header p { color: var(--text-muted); font-size: 0.95rem; }
-
     .card-body { padding: 24px; display: flex; flex-direction: column; gap: 20px; }
-
-    label { display: block; font-weight: 500; margin-bottom: 8px; color: var(--primary-dark); }
-
-    select {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #12131c;
-      color: var(--text-main);
-      font-size: 1.05rem;
-      font-family: inherit;
-    }
-    select:focus { outline: none; border-color: var(--primary); }
-
-    .result-box {
-      background: rgba(224, 169, 109, 0.08);
-      border: 1px solid rgba(224, 169, 109, 0.3);
-      border-radius: 14px;
-      padding: 20px;
-    }
-    .result-title { font-weight: 700; color: var(--primary-dark); font-size: 1.15rem; margin-bottom: 10px; }
-    .cards-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .aac-tag {
-      background: #222536;
-      border: 1px solid var(--border);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-    }
-    .tip { color: var(--text-main); font-size: 0.98rem; }
+    label { display: block; font-weight: 500; margin-bottom: 8px; color: #bae6fd; }
+    select { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: #0f172a; color: var(--text-main); font-size: 1.05rem; font-family: inherit; }
+    .result-box { background: rgba(144, 180, 206, 0.1); border: 1px solid rgba(144, 180, 206, 0.3); border-radius: 14px; padding: 20px; }
+    .result-title { font-weight: 700; color: #bae6fd; font-size: 1.15rem; margin-bottom: 10px; }
+    .book-tag { display: inline-block; background: #263349; border: 1px solid var(--border); padding: 4px 12px; border-radius: 999px; font-size: 0.92rem; margin-bottom: 10px; }
   </style>
 </head>
 <body>
   <div class="container">
-    <a href="index.html" class="back-btn">← 回彼岸咖啡屋首頁</a>
-
+    <a href="index.html" class="back-btn">← 回午休與失眠圖書館首頁</a>
     <div class="card">
       <div class="card-header">
-        <h1>🔍 彼岸 AAC 溝通圖卡字典</h1>
-        <p>選一個你想表達的情境，馬上查出推薦圖卡與說話小技巧</p>
+        <h1>🔍 助眠書單與放鬆指南</h1>
+        <p>選一個你現在睡不著的原因，查出適合的讀物與放鬆方式</p>
       </div>
       <div class="card-body">
         <div>
-          <label for="topic">選擇想聊的情境：</label>
-          <select id="topic" onchange="lookup()">
-            <option value="eat">1. 問那邊吃得好不好、習不習慣</option>
-            <option value="money">2. 提醒那邊別亂花錢、錢不夠再說</option>
-            <option value="miss">3. 單純想說「我很想你」</option>
-            <option value="pet">4. 詢問家裡以前走失／過世的毛孩</option>
+          <label for="reason">現在為什麼睡不著？</label>
+          <select id="reason" onchange="lookup()">
+            <option value="work">1. 腦袋還在想明天的工作或課業</option>
+            <option value="phone">2. 滑手機滑太久，眼睛累但精神還很好</option>
+            <option value="noon">3. 中午太吵，想在辦公室／教室快速入睡</option>
           </select>
         </div>
-
         <div id="result" class="result-box"></div>
       </div>
     </div>
   </div>
-
   <script>
     const data = {
-      eat: {
-        title: '🍚 關心飲食與生活起居',
-        cards: ['🥣 吃飽了嗎', '☕ 喝杯熱的', '👍 還習慣嗎'],
-        tip: '語言治療小技巧：先從具體的生活畫面切入，對方比較容易點頭或比手勢回應，氣氛也會很輕鬆自然。'
+      work: {
+        title: '📖 推薦讀物：《今晚，把煩惱留在書頁裡》散文選',
+        tag: '搭配音效：深夜小雨聲',
+        tip: '放鬆指南：把明天要做的事寫在紙上，告訴自己「明天再處理」，接著試著吸氣 4 秒、吐氣 6 秒。'
       },
-      money: {
-        title: '💰 溫馨提醒與零用錢確認',
-        cards: ['💵 夠用嗎', '🛍️ 別買太多', '📮 需要再托夢'],
-        tip: '語言治療小技巧：用幽默的語氣搭配「需要再說」圖卡，既能表達關心，又不會讓對方覺得有壓力。'
+      phone: {
+        title: '📖 推薦讀物：《紙本的溫度》短篇詩集',
+        tag: '搭配音效：木頭壁爐微火聲',
+        tip: '放鬆指南：先把螢幕調到最低亮度或放下手機，讓眼睛離開藍光 10 分鐘，睡意就會慢慢回來。'
       },
-      miss: {
-        title: '💛 表達思念與報平安',
-        cards: ['🫂 很想你', '😊 我很好', '🌙 晚安'],
-        tip: '語言治療小技巧：簡短、真誠的句子在夢境裡傳遞最清楚，搭配「我很好」圖卡更能讓對方安心。'
-      },
-      pet: {
-        title: '🐾 跨界尋找毛孩近況',
-        cards: ['🐶 有看到牠嗎', '🎾 玩得開心嗎', '🍖 記得吃飯'],
-        tip: '語言治療小技巧：如果長輩不太會用文字，動物圖卡是最好的共通語言，一指就能懂！'
+      noon: {
+        title: '📖 推薦讀物：《二十分鐘的安靜》隨筆',
+        tag: '搭配音效：圖書館翻書白噪音',
+        tip: '放鬆指南：戴上耳機、遮住光線，不需要強迫自己睡著，只要閉目養神 20 分鐘就很有幫助。'
       }
     };
-
     function lookup() {
-      const val = document.getElementById('topic').value;
-      const item = data[val];
-      const tagsHtml = item.cards.map(c => `<span class="aac-tag">${c}</span>`).join('');
+      const item = data[document.getElementById('reason').value];
       document.getElementById('result').innerHTML = `
         <div class="result-title">${item.title}</div>
-        <div class="cards-tags">${tagsHtml}</div>
-        <p class="tip">${item.tip}</p>
+        <div class="book-tag">${item.tag}</div>
+        <p>${item.tip}</p>
       `;
     }
-
     lookup();
   </script>
 </body>
