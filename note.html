@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>深夜托夢預約單產生器 - 彼岸咖啡屋</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #e0a96d;
+      --primary-dark: #f3d5b5;
+      --secondary: #5b8e7d;
+      --bg: #12131c;
+      --card-bg: #1b1d2a;
+      --text-main: #eae6df;
+      --text-muted: #a39e93;
+      --border: #2c2f42;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding: 40px 20px 60px;
+    }
+
+    .container { max-width: 680px; margin: 0 auto; }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 500;
+      margin-bottom: 24px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(224, 169, 109, 0.12);
+      border: 1px solid rgba(224, 169, 109, 0.35);
+      transition: background 0.2s;
+    }
+    .back-btn:hover { background: rgba(224, 169, 109, 0.22); }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 20px 24px;
+      background: #222536;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-header h1 { font-size: 1.5rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .card-header p { color: var(--text-muted); font-size: 0.95rem; }
+
+    .card-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+
+    label { display: block; font-weight: 500; margin-bottom: 6px; color: var(--primary-dark); }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #12131c;
+      color: var(--text-main);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--primary); }
+
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      background: var(--primary);
+      color: #12131c;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: #fff;
+    }
+    .btn:hover { opacity: 0.9; }
+
+    .output-box {
+      background: #12131c;
+      border: 1px dashed rgba(224, 169, 109, 0.45);
+      border-radius: 14px;
+      padding: 16px;
+      white-space: pre-wrap;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+    .copy-msg { color: #8fd3bc; font-size: 0.9rem; display: none; }
+    .copy-msg.show { display: inline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-btn">← 回彼岸咖啡屋首頁</a>
+
+    <div class="card">
+      <div class="card-header">
+        <h1>📝 深夜托夢預約單產生器</h1>
+        <p>填一填資料，自動產生可以直接複製的預約文字</p>
+      </div>
+      <div class="card-body">
+        <div>
+          <label for="myName">你的稱呼</label>
+          <input type="text" id="myName" placeholder="例如：小安">
+        </div>
+        <div>
+          <label for="targetName">想找的彼岸親友</label>
+          <input type="text" id="targetName" placeholder="例如：阿公">
+        </div>
+        <div>
+          <label for="dreamTime">希望托夢時間（營業時段 23:00–05:00）</label>
+          <input type="text" id="dreamTime" value="今晚 23:30">
+        </div>
+        <div>
+          <label for="message">想聊的主題或想說的話</label>
+          <textarea id="message" rows="3" placeholder="例如：最近工作很順利，想問你在那邊過得好不好。"></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" onclick="generate()">產生預約文字</button>
+          <button class="btn btn-secondary" onclick="copyText()">一鍵複製</button>
+          <span id="copyMsg" class="copy-msg">✓ 已複製到剪貼簿！</span>
+        </div>
+
+        <div id="output" class="output-box">填寫上方欄位後，點選「產生預約文字」就會出現在這裡喔！</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function generate() {
+      const myName = document.getElementById('myName').value.trim() || '（未填寫）';
+      const targetName = document.getElementById('targetName').value.trim() || '（未填寫）';
+      const dreamTime = document.getElementById('dreamTime').value.trim() || '今晚 23:30';
+      const message = document.getElementById('message').value.trim() || '想跟你喝杯咖啡、聊聊天。';
+
+      const text = `【彼岸咖啡屋｜深夜托夢預約單】\n• 預約人：${myName}\n• 連線對象：${targetName}\n• 預約時段：${dreamTime}\n• 想聊的主題：${message}\n（已備妥熱咖啡與 AAC 溝通圖卡，期待夢裡相見 ☕）`;
+      document.getElementById('output').textContent = text;
+      document.getElementById('copyMsg').classList.remove('show');
+    }
+
+    function copyText() {
+      const text = document.getElementById('output').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById('copyMsg').classList.add('show');
+      });
+    }
+  </script>
+</body>
+</html>

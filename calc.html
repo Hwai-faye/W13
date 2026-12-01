@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>跨界思念連線費試算 - 彼岸咖啡屋</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #e0a96d;
+      --primary-dark: #f3d5b5;
+      --secondary: #5b8e7d;
+      --bg: #12131c;
+      --card-bg: #1b1d2a;
+      --text-main: #eae6df;
+      --text-muted: #a39e93;
+      --border: #2c2f42;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding: 40px 20px 60px;
+    }
+
+    .container { max-width: 680px; margin: 0 auto; }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 500;
+      margin-bottom: 24px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(224, 169, 109, 0.12);
+      border: 1px solid rgba(224, 169, 109, 0.35);
+      transition: background 0.2s;
+    }
+    .back-btn:hover { background: rgba(224, 169, 109, 0.22); }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 20px 24px;
+      background: #222536;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-header h1 {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    .card-header p { color: var(--text-muted); font-size: 0.95rem; }
+
+    .card-body { padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+
+    label { display: block; font-weight: 500; margin-bottom: 8px; color: var(--primary-dark); }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #12131c;
+      color: var(--text-main);
+      font-size: 1.1rem;
+      font-family: inherit;
+    }
+    input[type="number"]:focus { outline: none; border-color: var(--primary); }
+
+    .btn {
+      background: var(--primary);
+      color: #12131c;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+
+    .result-box {
+      background: rgba(91, 142, 125, 0.14);
+      border: 1px solid rgba(91, 142, 125, 0.4);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: none;
+    }
+    .result-box.show { display: block; }
+    .result-title { font-weight: 700; color: #8fd3bc; margin-bottom: 8px; font-size: 1.1rem; }
+    .result-line { margin-bottom: 4px; }
+    .result-total {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255,255,255,0.15);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-btn">← 回彼岸咖啡屋首頁</a>
+
+    <div class="card">
+      <div class="card-header">
+        <h1>🧮 跨界思念連線費試算</h1>
+        <p>輸入預計想聊的時間，幫你算出需要幾杯咖啡與 AAC 圖卡</p>
+      </div>
+      <div class="card-body">
+        <div>
+          <label for="minutes">這次想跟彼岸親友聊幾分鐘？</label>
+          <input type="number" id="minutes" min="1" max="360" value="30" placeholder="例如：30">
+        </div>
+
+        <button class="btn" onclick="calculate()">開始試算</button>
+
+        <div id="result" class="result-box">
+          <div class="result-title">☕ 彼岸咖啡屋為您試算：</div>
+          <div class="result-line" id="res-coffee"></div>
+          <div class="result-line" id="res-cards"></div>
+          <div class="result-total" id="res-total"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calculate() {
+      const mins = parseInt(document.getElementById('minutes').value, 10);
+      if (isNaN(mins) || mins <= 0) {
+        alert('請輸入大於 0 的分鐘數喔！');
+        return;
+      }
+      const coffees = Math.max(1, Math.ceil(mins / 30));
+      const cards = Math.max(2, Math.ceil(mins / 10));
+      const total = 1000 + coffees * 180 + cards * 50;
+
+      document.getElementById('res-coffee').textContent = `• 建議熱咖啡：${coffees} 杯（維持夢境連線溫度）`;
+      document.getElementById('res-cards').textContent = `• 建議準備 AAC 圖卡：${cards} 張`;
+      document.getElementById('res-total').textContent = `預估跨界服務費：NT$ ${total.toLocaleString()}`;
+      document.getElementById('result').classList.add('show');
+    }
+  </script>
+</body>
+</html>
